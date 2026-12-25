@@ -538,7 +538,7 @@ export default function App() {
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-white/5 px-4 py-2 text-xs font-semibold text-emerald-200">
                 <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                Let's get started
+                Let&apos;s get started
               </div>
               <h2 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
                 Ready to see a smarter way to manage your practice?
@@ -555,7 +555,7 @@ export default function App() {
                 Book your demonstration
               </p>
               <h3 className="mt-4 text-2xl font-bold text-white">
-                Let's talk about your practice.
+                Let&apos;s talk about your practice.
               </h3>
               <p className="mt-4 text-sm leading-7 text-emerald-100/60">
                 Get in touch with our team to learn more about the platform,
@@ -570,7 +570,7 @@ export default function App() {
               </a>
 
               <p className="mt-5 text-center text-xs text-emerald-100/40">
-                Have questions? We'd be happy to hear from you.
+                Have questions? We&apos;d be happy to hear from you.
               </p>
             </div>
           </div>
