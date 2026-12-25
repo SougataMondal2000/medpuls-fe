@@ -34,7 +34,10 @@ export default function Sidebar({ children }) {
   };
 
   const isAuthPage =
-    pathname === "/login" || pathname === "/signup" || pathname === "/";
+    pathname === "/login" ||
+    pathname === "/signup" ||
+    pathname === "/" ||
+    pathname === "/privacy-policy";
 
   const menuItems = [
     {
