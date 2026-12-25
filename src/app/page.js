@@ -263,7 +263,7 @@ export default function App() {
             </a>
 
             <a
-              href="/register"
+              href="/signup"
               className="hidden rounded-full bg-emerald-50 px-4 py-2.5 text-sm font-bold text-emerald-800 transition hover:bg-emerald-100 sm:inline-flex"
             >
               Sign Up
