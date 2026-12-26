@@ -1,6 +1,6 @@
 import { Montserrat } from "next/font/google";
 import "./globals.css";
-import Sidebar from "./components/Sidebar";
+import Sidebar from "@/components/layout/Sidebar";
 
 const montserrat = Montserrat({
   variable: "--font-geist-sans",

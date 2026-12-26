@@ -2,15 +2,14 @@ import Link from "next/link";
 
 import { User, FilePlus, LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { MediPulsLogo } from "../signup/page";
-import Cookies from "js-cookie";
+import { logout } from "@/app/actions/auth";
+import { MediPulsLogo } from "@/components/ui/MediPulsLogo";
 
 const Navbar = () => {
   const router = useRouter();
 
-  const handleLogout = () => {
-    Cookies.remove("token");
-    Cookies.remove("profile");
+  const handleLogout = async () => {
+    await logout();
     router.push("/login");
   };
 

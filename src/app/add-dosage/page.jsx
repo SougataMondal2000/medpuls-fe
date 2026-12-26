@@ -1,18 +1,5 @@
-import React from "react";
-import MiscComponent from "../components/MiscComponent";
-import MiscTable from "../components/MiscTable";
+import MiscPage from "@/components/misc/MiscPage";
 
-const page = () => {
-  return (
-    <div>
-      <MiscComponent
-        miscType={"dose"}
-        sampleFile={"/Dosage_Sample.xlsx"}
-        miscName={"Dosage"}
-      />
-      <MiscTable type={"dose"} miscName={"Dosage"} />
-    </div>
-  );
-};
-
-export default page;
+export default function Page() {
+  return <MiscPage type="dose" name="Dosage" sampleFile="/Dosage_Sample.xlsx" />;
+}

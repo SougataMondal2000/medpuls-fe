@@ -1,12 +1,15 @@
-import React from "react";
-import PrescriptionForm from "../components/PrescriptionForm";
+import PrescriptionForm from "@/components/prescription/PrescriptionForm";
+import { serverApi } from "@/lib/serverApi";
 
-const page = () => {
+export default async function Page() {
+  const [patients, misc] = await Promise.all([
+    serverApi("/patients"),
+    serverApi("/misc-combined-data"),
+  ]);
+
   return (
     <div>
-      <PrescriptionForm />
+      <PrescriptionForm patients={patients} miscData={misc.miscData} />
     </div>
   );
-};
-
-export default page;
+}
