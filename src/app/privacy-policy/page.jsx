@@ -301,10 +301,10 @@ export default function PrivacyPolicy() {
                       </p>
 
                       <a
-                        href="mailto:YOUR_EMAIL_HERE"
+                        href="mailto:sougataofficial362000@gmail.com"
                         className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-emerald-800 hover:text-emerald-950"
                       >
-                        YOUR_EMAIL_HERE <ArrowIcon />
+                        sougataofficial362000@gmail.com <ArrowIcon />
                       </a>
                     </div>
                   )}

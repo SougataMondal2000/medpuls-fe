@@ -41,7 +41,7 @@ export default function DemoCta() {
               </p>
 
               <a
-                href="mailto:YOUR_EMAIL_HERE"
+                href="mailto:sougataofficial362000@gmail.com"
                 className="mt-8 inline-flex w-full items-center justify-center gap-3 rounded-full bg-white px-6 py-4 text-sm font-bold text-emerald-950 transition hover:-translate-y-1 hover:bg-emerald-50"
               >
                 Book a Demo <ArrowIcon />
