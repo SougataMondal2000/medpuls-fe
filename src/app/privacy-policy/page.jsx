@@ -1,3 +1,4 @@
+import Logo from "@/components/ui/Logo";
 import React from "react";
 
 const sections = [
@@ -160,23 +161,13 @@ export default function PrivacyPolicy() {
       {/* NAVBAR */}
       <header className="sticky top-0 z-50 border-b border-emerald-950/5 bg-white/90 backdrop-blur-xl">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 lg:px-10">
-          <a href="/" className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-800 text-xl font-bold text-white shadow-lg shadow-emerald-900/20">
-              +
-            </div>
-            <div>
-              <span className="block text-lg font-extrabold tracking-tight text-slate-900">
-                Med<span className="text-emerald-700">Puls</span>
-              </span>
-              <span className="block text-[9px] font-semibold uppercase tracking-[0.2em] text-slate-400">
-                Practice management
-              </span>
-            </div>
+          <a href="/" className="shrink-0">
+            <Logo />
           </a>
 
           <a
             href="/"
-            className="inline-flex items-center gap-2 rounded-full border border-emerald-200 px-5 py-2.5 text-sm font-bold text-emerald-800 transition hover:bg-emerald-50"
+            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-emerald-200 px-5 py-2.5 text-sm font-bold text-emerald-800 transition hover:bg-emerald-50"
           >
             Back to Home
           </a>
@@ -329,13 +320,8 @@ export default function PrivacyPolicy() {
       {/* FOOTER */}
       <footer className="border-t border-slate-100 bg-white">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-5 py-8 sm:flex-row sm:px-8 lg:px-10">
-          <a href="/" className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-800 text-sm font-bold text-white">
-              +
-            </div>
-            <span className="text-sm font-extrabold text-slate-900">
-              Med<span className="text-emerald-700">Puls</span>
-            </span>
+          <a href="/" className="shrink-0">
+            <Logo />
           </a>
 
           <div className="flex items-center gap-6">

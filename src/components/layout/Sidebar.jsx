@@ -24,8 +24,8 @@ import {
   Menu,
   X,
   Stethoscope,
-  Activity,
 } from "lucide-react";
+import Logo from "@/components/ui/Logo";
 import { logout } from "@/app/actions/auth";
 
 const menuItems = [
@@ -182,26 +182,17 @@ export default function Sidebar({ children }) {
   const SidebarContent = ({ mobile = false }) => (
     <div className="flex h-full flex-col bg-white">
       {/* Brand */}
-      <div className="flex h-[76px] shrink-0 items-center justify-between border-b border-gray-100 px-5">
+      <div
+        className={`flex h-[76px] shrink-0 items-center justify-between border-b border-gray-100 ${
+          isCollapsed && !mobile ? "px-2" : "px-5"
+        }`}
+      >
         <button
           type="button"
           onClick={() => handleNavigation("/create-prescription")}
           className="flex min-w-0 items-center gap-3"
         >
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-green-700 shadow-md shadow-emerald-600/20">
-            <Activity className="h-6 w-6 text-white" />
-          </div>
-
-          {(!isCollapsed || mobile) && (
-            <div className="min-w-0 text-left">
-              <h1 className="truncate text-xl font-extrabold tracking-tight text-gray-900">
-                Med<span className="text-emerald-600">Puls</span>
-              </h1>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-gray-400">
-                Healthcare Dashboard
-              </p>
-            </div>
-          )}
+          <Logo markOnly={isCollapsed && !mobile} />
         </button>
 
         {mobile ? (
@@ -217,7 +208,9 @@ export default function Sidebar({ children }) {
           <button
             type="button"
             onClick={() => setIsCollapsed(!isCollapsed)}
-            className="hidden rounded-lg p-2 text-gray-500 transition hover:bg-emerald-50 hover:text-emerald-700 lg:block"
+            className={`hidden rounded-lg text-gray-500 transition hover:bg-emerald-50 hover:text-emerald-700 lg:block ${
+              isCollapsed ? "p-0.5" : "p-2"
+            }`}
             title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
             aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
@@ -400,15 +393,7 @@ export default function Sidebar({ children }) {
               <Menu className="h-5 w-5" />
             </button>
 
-            <div className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-green-700">
-                <Activity className="h-5 w-5 text-white" />
-              </div>
-
-              <span className="text-lg font-extrabold tracking-tight text-gray-900">
-                Med<span className="text-emerald-600">Puls</span>
-              </span>
-            </div>
+            <Logo tagline={false} />
           </div>
 
           <div className="flex max-w-[45%] items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5">

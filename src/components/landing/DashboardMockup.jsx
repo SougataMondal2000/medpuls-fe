@@ -21,36 +21,14 @@ export default function DashboardMockup() {
           <div className="w-8" />
         </div>
 
-        {/* ADD YOUR SCREENSHOT HERE */}
-        <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-emerald-50/60 sm:aspect-[5/4]">
-          {/*
-            OPTION 1: Add an image from your public folder.
-
-            Replace the placeholder below with:
-
-            <img
-              src="/images/medpuls-dashboard.png"
-              alt="MedPuls Dashboard"
-              className="h-full w-full object-contain"
-            />
-
-            OPTION 2: Use object-cover instead of object-contain
-            if your screenshot should fill the entire container.
-          */}
-
-          <div className="px-6 text-center">
-            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-3xl text-emerald-700 shadow-sm">
-              ▧
-            </div>
-
-            <p className="text-sm font-bold text-emerald-900">
-              Your MedPuls Screenshot Goes Here
-            </p>
-
-            <p className="mt-2 text-xs leading-6 text-emerald-700/60">
-              Add your actual dashboard screenshot to showcase the platform.
-            </p>
-          </div>
+        <div className="aspect-[5/4] w-full overflow-hidden bg-emerald-50/60">
+          <img
+            src="/screenshots/hero.webp"
+            alt="MedPuls patient directory with patient counts and a searchable list"
+            width={1920}
+            height={1536}
+            className="h-full w-full object-cover object-left-top"
+          />
         </div>
       </div>
 

@@ -9,7 +9,6 @@ import {
   FileSpreadsheet,
   CheckCircle2,
   AlertCircle,
-  Layers3,
   ClipboardList,
   ArrowUpRight,
   X,
@@ -191,39 +190,7 @@ const MiscComponent = ({ miscType, sampleFile, miscName }) => {
   `;
 
   return (
-    <div className="min-h-screen bg-[#f7faf8] px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
-      <div className="mx-auto max-w-6xl space-y-8">
-        {/* Header */}
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-emerald-50 px-3 py-1.5">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              <span className="text-xs font-semibold tracking-wide text-emerald-700">
-                MEDPULS MANAGEMENT
-              </span>
-            </div>
-
-            <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
-              Add {miscName}
-            </h1>
-
-            <p className="mt-2 text-sm text-gray-500 sm:text-base">
-              Manage your records easily with manual entry or bulk Excel upload.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3 rounded-2xl border border-emerald-100 bg-white px-4 py-3 shadow-sm">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50">
-              <Layers3 className="h-5 w-5 text-emerald-700" />
-            </div>
-
-            <div>
-              <p className="text-xs font-medium text-gray-400">RECORD TYPE</p>
-              <p className="text-sm font-bold text-gray-800">{miscName}</p>
-            </div>
-          </div>
-        </div>
-
+    <div className="space-y-6">
         {/* Notification */}
         {message && (
           <div
@@ -503,7 +470,6 @@ const MiscComponent = ({ miscType, sampleFile, miscName }) => {
             </p>
           </div>
         </div>
-      </div>
     </div>
   );
 };

@@ -42,6 +42,13 @@ export async function serverApi(
 
   const data = await response.json().catch(() => null);
   if (!response.ok) {
+    console.error("API REQUEST FAILED:", {
+      path,
+      method,
+      status: response.status,
+      response: data,
+    });
+
     throw new ApiError(
       data?.message || "Something went wrong. Please try again.",
     );

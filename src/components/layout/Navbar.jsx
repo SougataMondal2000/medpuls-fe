@@ -3,7 +3,7 @@ import Link from "next/link";
 import { User, FilePlus, LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { logout } from "@/app/actions/auth";
-import { MediPulsLogo } from "@/components/ui/MediPulsLogo";
+import Logo from "@/components/ui/Logo";
 
 const Navbar = () => {
   const router = useRouter();
@@ -16,7 +16,7 @@ const Navbar = () => {
   return (
     <nav className="bg-green-500 text-white shadow-md">
       <div className="container mx-auto px-4 py-3 flex justify-between items-center">
-        <MediPulsLogo />
+        <Logo light />
 
         <div className="flex items-center space-x-6">
           <Link

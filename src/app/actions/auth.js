@@ -1,7 +1,7 @@
 "use server";
 
 import { cookies } from "next/headers";
-import { serverApi, attempt } from "@/lib/serverApi";
+import { serverApi, attempt, safeId } from "@/lib/serverApi";
 
 const cookieOptions = {
   httpOnly: true,
@@ -112,4 +112,34 @@ export async function logout() {
 
   store.delete("token");
   store.delete("profile");
+}
+
+export async function updateDoctorProfile(id, profileData) {
+  return attempt(async () => {
+    const data = await serverApi(`/update-doctor/${safeId(id)}`, {
+      method: "PATCH",
+      body: profileData,
+    });
+
+    if (data.updatedDoctor) {
+      const store = await cookies();
+
+      // Preserve the original profile ID used by getDoctorId()
+      const existingProfile = JSON.parse(store.get("profile")?.value || "{}");
+
+      const updatedProfile = {
+        ...existingProfile,
+        ...data.updatedDoctor,
+        id:
+          existingProfile.id || data.updatedDoctor.id || data.updatedDoctor._id,
+      };
+
+      store.set("profile", JSON.stringify(updatedProfile), cookieOptions);
+    }
+
+    return {
+      message: data.message,
+      profile: data.updatedDoctor,
+    };
+  });
 }

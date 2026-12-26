@@ -1,6 +1,6 @@
 "use client";
 
-import { MediPulsLogo } from "@/components/ui/MediPulsLogo";
+import Logo from "@/components/ui/Logo";
 import React, { useState, useEffect } from "react";
 
 import {
@@ -17,6 +17,7 @@ import {
   ShieldCheck,
   ArrowLeft,
   RefreshCw,
+  PlusCircle,
 } from "lucide-react";
 
 import { useRouter } from "next/navigation";
@@ -344,7 +345,7 @@ const SignupPage = () => {
           </div>
 
           <div className="relative z-10">
-            <MediPulsLogo />
+            <Logo light />
           </div>
 
           <div className="relative z-10 max-w-xl">
@@ -386,7 +387,7 @@ const SignupPage = () => {
           <div className="w-full max-w-xl">
             {/* Mobile logo */}
             <div className="mb-9 lg:hidden">
-              <MediPulsLogo />
+              <Logo />
             </div>
 
             <div className="mx-auto w-full">
@@ -446,6 +447,7 @@ const SignupPage = () => {
 
                       <div>
                         <label htmlFor="lastName" className={labelClasses}>
+                          <UserCircle className="h-4 w-4 text-emerald-600" />
                           Last Name
                         </label>
 
@@ -504,7 +506,7 @@ const SignupPage = () => {
                     {/* CLINIC NAME */}
                     <div>
                       <label htmlFor="clinicName" className={labelClasses}>
-                        <span className="text-emerald-600">✦</span>
+                        <PlusCircle className="h-4 w-4 text-emerald-600" />
                         Clinic Name
                       </label>
 

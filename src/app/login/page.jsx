@@ -1,6 +1,6 @@
 "use client";
 
-import { MediPulsLogo } from "@/components/ui/MediPulsLogo";
+import Logo from "@/components/ui/Logo";
 import React, { Suspense, useState } from "react";
 import {
   Mail,
@@ -245,7 +245,7 @@ const LoginPage = () => {
             </div>
 
             <div className="relative z-10">
-              <MediPulsLogo />
+              <Logo light />
             </div>
 
             <div className="relative z-10">
@@ -287,7 +287,7 @@ const LoginPage = () => {
             <div className="w-full max-w-md">
               {/* Mobile logo */}
               <div className="lg:hidden mb-10">
-                <MediPulsLogo />
+                <Logo />
               </div>
 
               <div className="mb-9">
@@ -413,14 +413,14 @@ const LoginPage = () => {
                       </button>
                     </div>
 
-                    <div className="mt-3 flex justify-end">
+                    {/* <div className="mt-3 flex justify-end">
                       <Link
                         href="/forgot-password"
                         className="text-sm font-semibold text-emerald-700 transition hover:text-emerald-800"
                       >
                         Forgot password?
                       </Link>
-                    </div>
+                    </div> */}
                   </div>
 
                   <button

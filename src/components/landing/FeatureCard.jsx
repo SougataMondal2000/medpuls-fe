@@ -50,26 +50,36 @@ export default function FeatureCard({ feature, index }) {
 
       {/* Screenshot */}
       <div className={`relative ${reversed ? "md:order-1" : "md:order-2"}`}>
-        <div className="relative flex min-h-[260px] items-center justify-center overflow-hidden rounded-3xl border border-emerald-100 bg-emerald-50/70 p-6 sm:min-h-[320px] sm:p-10">
+        <div className="relative flex min-h-[260px] items-center justify-center overflow-hidden rounded-3xl border border-emerald-100 bg-emerald-50/70 p-4 sm:min-h-[320px] sm:p-5">
           {/* Decorative Background */}
           <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-emerald-200/30 blur-3xl" />
 
           <div className="absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-emerald-200/30 blur-3xl" />
 
-          {/* Screenshot Placeholder */}
-          <div className="relative flex w-full max-w-md flex-col items-center justify-center rounded-2xl border border-emerald-100 bg-white p-8 text-center shadow-xl shadow-emerald-950/5">
-            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-3xl text-emerald-700">
-              ▧
+          {feature.image ? (
+            <img
+              src={feature.image}
+              alt={feature.imageAlt}
+              width={1500}
+              height={1125}
+              loading="lazy"
+              className="relative h-auto w-full rounded-2xl border border-emerald-100 bg-white shadow-xl shadow-emerald-950/10"
+            />
+          ) : (
+            <div className="relative flex w-full max-w-md flex-col items-center justify-center rounded-2xl border border-emerald-100 bg-white p-8 text-center shadow-xl shadow-emerald-950/5">
+              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-3xl text-emerald-700">
+                ▧
+              </div>
+
+              <p className="text-sm font-bold text-slate-900">
+                Product Screenshot
+              </p>
+
+              <p className="mt-2 text-xs leading-6 text-slate-400">
+                Replace this placeholder with your actual product interface.
+              </p>
             </div>
-
-            <p className="text-sm font-bold text-slate-900">
-              Product Screenshot
-            </p>
-
-            <p className="mt-2 text-xs leading-6 text-slate-400">
-              Replace this placeholder with your actual product interface.
-            </p>
-          </div>
+          )}
         </div>
       </div>
     </article>

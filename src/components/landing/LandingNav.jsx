@@ -1,21 +1,12 @@
+import Logo from "@/components/ui/Logo";
 export default function LandingNav() {
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-emerald-950/5 bg-white/90 backdrop-blur-xl">
         <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8 lg:px-10">
           {/* BRAND */}
-          <a href="#" className="flex shrink-0 items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-800 text-xl font-bold text-white shadow-lg shadow-emerald-900/20">
-              +
-            </div>
-            <div>
-              <span className="block text-lg font-extrabold tracking-tight text-slate-900">
-                Med<span className="text-emerald-700">Puls</span>
-              </span>
-              <span className="block text-[9px] font-semibold uppercase tracking-[0.2em] text-slate-400">
-                Practice management
-              </span>
-            </div>
+          <a href="#" className="shrink-0">
+            <Logo />
           </a>
 
           {/* NAVIGATION LINKS */}

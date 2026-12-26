@@ -1,15 +1,11 @@
+import Logo from "@/components/ui/Logo";
 export default function Footer() {
   return (
     <>
       <footer className="bg-white">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-5 py-8 sm:flex-row sm:px-8 lg:px-10">
-          <a href="#" className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-800 text-sm font-bold text-white">
-              +
-            </div>
-            <span className="text-sm font-extrabold text-slate-900">
-              Medi<span className="text-emerald-700">Care</span>
-            </span>
+          <a href="#" className="shrink-0">
+            <Logo />
           </a>
 
           <div className="flex flex-wrap items-center justify-center gap-6">

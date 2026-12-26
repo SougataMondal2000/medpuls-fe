@@ -1,11 +1,10 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Trash2,
   Edit3,
   Eye,
-  Search,
   Users,
   UserRound,
   ClipboardList,
@@ -15,8 +14,6 @@ import {
   Loader2,
   AlertCircle,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   RefreshCw,
   Phone,
   Mail,
@@ -24,6 +21,15 @@ import {
   HeartPulse,
   ShieldCheck,
 } from "lucide-react";
+import PageContainer from "@/components/layout/PageContainer";
+import PageHeader from "@/components/layout/PageHeader";
+import ActionButton from "@/components/ui/ActionButton";
+import DataTable from "@/components/ui/DataTable";
+import StatCard from "@/components/ui/StatCard";
+import {
+  getPatientSearchValues,
+  patientColumns,
+} from "@/components/patients/patientColumns";
 
 import {
   getPatient,
@@ -39,8 +45,6 @@ import {
   getBMIMessage,
 } from "@/lib/bmiCalculator";
 
-const ITEMS_PER_PAGE = 10;
-
 const inputClasses =
   "w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10";
 
@@ -48,9 +52,6 @@ const labelClasses = "mb-1.5 block text-xs font-semibold text-gray-600";
 
 const PatientManagementTable = ({ initialPatients = [] }) => {
   const [patients, setPatients] = useState(initialPatients);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
-
   const [selectedPatient, setSelectedPatient] = useState(null);
 
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -88,58 +89,6 @@ const PatientManagementTable = ({ initialPatients = [] }) => {
     setIsDeleteModalOpen(false);
     setSelectedPatient(null);
   };
-
-  // Search
-  const filteredPatients = useMemo(() => {
-    const query = searchTerm.trim().toLowerCase();
-
-    if (!query) return patients;
-
-    return patients.filter((patient) => {
-      const searchableValues = [
-        patient.name,
-        patient.phone,
-        patient.mail,
-        patient.age,
-        patient.sex,
-        patient.guardianName,
-        patient.address?.city,
-      ];
-
-      return searchableValues.some((value) =>
-        String(value ?? "")
-          .toLowerCase()
-          .includes(query),
-      );
-    });
-  }, [patients, searchTerm]);
-
-  // Pagination
-  const totalPages = Math.ceil(filteredPatients.length / ITEMS_PER_PAGE);
-
-  const paginatedPatients = useMemo(() => {
-    const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-
-    return filteredPatients.slice(startIndex, startIndex + ITEMS_PER_PAGE);
-  }, [filteredPatients, currentPage]);
-
-  const startRecord =
-    filteredPatients.length === 0 ? 0 : (currentPage - 1) * ITEMS_PER_PAGE + 1;
-
-  const endRecord = Math.min(
-    currentPage * ITEMS_PER_PAGE,
-    filteredPatients.length,
-  );
-
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [searchTerm]);
-
-  useEffect(() => {
-    if (currentPage > Math.max(totalPages, 1)) {
-      setCurrentPage(Math.max(totalPages, 1));
-    }
-  }, [currentPage, totalPages]);
 
   // Summary statistics
   const totalPatients = patients.length;
@@ -296,46 +245,15 @@ const PatientManagementTable = ({ initialPatients = [] }) => {
     }));
   };
 
-  const pageNumbers = Array.from(
-    { length: totalPages },
-    (_, index) => index + 1,
-  );
-
   return (
-    <div className="min-h-screen bg-[#f7faf8] px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
-      <div className="mx-auto max-w-7xl">
-        {/* Header */}
-        <div className="mb-8">
-          <div className="mb-4 flex items-center gap-2 text-sm text-gray-400">
-            <span>Dashboard</span>
-            <span>/</span>
-            <span className="font-semibold text-emerald-600">Patients</span>
-          </div>
-
-          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
-            <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-lg shadow-emerald-600/20">
-                <Users size={24} />
-              </div>
-
-              <div>
-                <h1 className="text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl">
-                  Manage Patients
-                </h1>
-                <p className="mt-1 text-sm text-gray-500">
-                  View, update and manage your registered patients.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex w-fit items-center gap-2 rounded-xl border border-emerald-100 bg-emerald-50 px-4 py-3">
-              <ShieldCheck size={18} className="text-emerald-600" />
-              <span className="text-xs font-semibold text-emerald-700">
-                Patient Management
-              </span>
-            </div>
-          </div>
-        </div>
+    <PageContainer>
+        <PageHeader
+          breadcrumbs={[{ label: "Patients" }]}
+          icon={Users}
+          title="Manage Patients"
+          description="View, update and manage your registered patients."
+          badge="Patient Management"
+        />
 
         {/* Notifications */}
         {notification.message && (
@@ -398,257 +316,48 @@ const PatientManagementTable = ({ initialPatients = [] }) => {
           />
         </div>
 
-        {/* Main Table Card */}
-        <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
-          {/* Table Header */}
-          <div className="flex flex-col gap-4 border-b border-gray-100 p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <h2 className="text-lg font-bold text-gray-900">
-                Patient Directory
-              </h2>
-              <p className="mt-1 text-sm text-gray-500">
-                Manage patient profiles and prescription records.
-              </p>
-            </div>
-
-            <div className="relative w-full lg:max-w-sm">
-              <Search
-                size={18}
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-              />
-
-              <input
-                type="text"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Search by name, phone, email..."
-                className="w-full rounded-xl border border-gray-200 bg-gray-50 py-3 pl-11 pr-10 text-sm outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10"
-              />
-
-              {searchTerm && (
-                <button
-                  type="button"
-                  onClick={() => setSearchTerm("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-gray-400 hover:bg-gray-200 hover:text-gray-700"
-                  aria-label="Clear search"
-                >
-                  <X size={16} />
-                </button>
-              )}
-            </div>
-          </div>
-
-          {/* Table */}
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[850px]">
-              <thead>
-                <tr className="border-b border-gray-100 bg-gray-50/80">
-                  {[
-                    "Patient",
-                    "Age / Sex",
-                    "Contact",
-                    "Prescriptions",
-                    "Actions",
-                  ].map((heading) => (
-                    <th
-                      key={heading}
-                      className={`px-5 py-4 text-xs font-bold uppercase tracking-wider text-gray-500 ${
-                        heading === "Actions" ? "text-center" : "text-left"
-                      }`}
-                    >
-                      {heading}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-
-              <tbody className="divide-y divide-gray-100">
-                {paginatedPatients.length > 0 ? (
-                  paginatedPatients.map((patient, index) => (
-                    <tr
-                      key={patient._id}
-                      className="transition-colors hover:bg-emerald-50/40"
-                    >
-                      {/* Patient */}
-                      <td className="px-5 py-4">
-                        <div className="flex items-center gap-3">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-sm font-bold uppercase text-emerald-700">
-                            {patient.name?.charAt(0) || "P"}
-                          </div>
-
-                          <div>
-                            <p className="font-semibold text-gray-900">
-                              {patient.name || "Unnamed Patient"}
-                            </p>
-                            <p className="mt-0.5 text-xs text-gray-400">
-                              {patient.address?.city || "Location not added"}
-                            </p>
-                          </div>
-                        </div>
-                      </td>
-
-                      {/* Age / Sex */}
-                      <td className="px-5 py-4">
-                        <p className="text-sm font-semibold text-gray-800">
-                          {patient.age || "—"} years
-                        </p>
-                        <p className="mt-1 text-xs text-gray-500">
-                          {patient.sex || "Not specified"}
-                        </p>
-                      </td>
-
-                      {/* Contact */}
-                      <td className="px-5 py-4">
-                        <div className="space-y-1.5">
-                          <div className="flex items-center gap-2 text-sm text-gray-700">
-                            <Phone size={13} className="text-gray-400" />
-                            {patient.phone || "—"}
-                          </div>
-
-                          {patient.mail && (
-                            <div className="flex items-center gap-2 text-xs text-gray-400">
-                              <Mail size={13} />
-                              <span className="max-w-[180px] truncate">
-                                {patient.mail}
-                              </span>
-                            </div>
-                          )}
-                        </div>
-                      </td>
-
-                      {/* Prescriptions */}
-                      <td className="px-5 py-4">
-                        <span className="inline-flex items-center gap-2 rounded-lg bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700">
-                          <ClipboardList size={14} />
-                          {patient.previousPrescriptions?.length || 0}
-                        </span>
-                      </td>
-
-                      {/* Actions */}
-                      <td className="px-5 py-4">
-                        <div className="flex items-center justify-center gap-2">
-                          <ActionButton
-                            title="View prescriptions"
-                            onClick={() =>
-                              handlePreviewPrescription(patient._id)
-                            }
-                            disabled={previewLoadingId === patient._id}
-                            color="emerald"
-                          >
-                            {previewLoadingId === patient._id ? (
-                              <Loader2 size={16} className="animate-spin" />
-                            ) : (
-                              <Eye size={16} />
-                            )}
-                          </ActionButton>
-
-                          <ActionButton
-                            title="Edit patient"
-                            onClick={() => openEditModal(patient)}
-                            color="blue"
-                          >
-                            <Edit3 size={16} />
-                          </ActionButton>
-
-                          <ActionButton
-                            title="Delete patient"
-                            onClick={() => openDeleteModal(patient)}
-                            color="red"
-                          >
-                            <Trash2 size={16} />
-                          </ActionButton>
-                        </div>
-                      </td>
-                    </tr>
-                  ))
+        <DataTable
+          title="Patient Directory"
+          description="Manage patient profiles and prescription records."
+          columns={patientColumns((patient) => (
+            <>
+              <ActionButton
+                title="View prescriptions"
+                onClick={() => handlePreviewPrescription(patient._id)}
+                disabled={previewLoadingId === patient._id}
+                color="emerald"
+              >
+                {previewLoadingId === patient._id ? (
+                  <Loader2 size={16} className="animate-spin" />
                 ) : (
-                  <tr>
-                    <td colSpan={5} className="px-5 py-16 text-center">
-                      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gray-100 text-gray-400">
-                        <Users size={25} />
-                      </div>
-
-                      <h3 className="mt-4 font-bold text-gray-800">
-                        No patients found
-                      </h3>
-
-                      <p className="mt-1 text-sm text-gray-500">
-                        {searchTerm
-                          ? "Try another search term."
-                          : "Registered patients will appear here."}
-                      </p>
-
-                      {searchTerm && (
-                        <button
-                          type="button"
-                          onClick={() => setSearchTerm("")}
-                          className="mt-4 text-sm font-semibold text-emerald-600 hover:text-emerald-700"
-                        >
-                          Clear search
-                        </button>
-                      )}
-                    </td>
-                  </tr>
+                  <Eye size={16} />
                 )}
-              </tbody>
-            </table>
-          </div>
+              </ActionButton>
 
-          {/* Pagination Footer */}
-          <div className="flex flex-col gap-4 border-t border-gray-100 px-5 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
-            <p className="text-sm text-gray-500">
-              Showing{" "}
-              <span className="font-bold text-gray-800">
-                {startRecord}-{endRecord}
-              </span>{" "}
-              of{" "}
-              <span className="font-bold text-gray-800">
-                {filteredPatients.length}
-              </span>{" "}
-              patients
-            </p>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
-                disabled={currentPage === 1 || totalPages === 0}
-                className="inline-flex items-center gap-1 rounded-lg border border-gray-200 px-3 py-2 text-sm font-medium text-gray-600 transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
+              <ActionButton
+                title="Edit patient"
+                onClick={() => openEditModal(patient)}
+                color="blue"
               >
-                <ChevronLeft size={16} />
-                Previous
-              </button>
+                <Edit3 size={16} />
+              </ActionButton>
 
-              {pageNumbers.map((page) => (
-                <button
-                  key={page}
-                  type="button"
-                  onClick={() => setCurrentPage(page)}
-                  className={`h-9 min-w-9 rounded-lg px-3 text-sm font-semibold transition ${
-                    currentPage === page
-                      ? "bg-emerald-600 text-white shadow-sm"
-                      : "border border-gray-200 text-gray-600 hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700"
-                  }`}
-                >
-                  {page}
-                </button>
-              ))}
-
-              <button
-                type="button"
-                onClick={() =>
-                  setCurrentPage((prev) => Math.min(prev + 1, totalPages))
-                }
-                disabled={currentPage === totalPages || totalPages === 0}
-                className="inline-flex items-center gap-1 rounded-lg border border-gray-200 px-3 py-2 text-sm font-medium text-gray-600 transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
+              <ActionButton
+                title="Delete patient"
+                onClick={() => openDeleteModal(patient)}
+                color="red"
               >
-                Next
-                <ChevronRight size={16} />
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
+                <Trash2 size={16} />
+              </ActionButton>
+            </>
+          ))}
+          rows={patients}
+          getSearchValues={getPatientSearchValues}
+          searchPlaceholder="Search by name, phone, email..."
+          itemLabel="patients"
+          emptyIcon={Users}
+          emptyDescription="Registered patients will appear here."
+        />
 
       {/* EDIT PATIENT MODAL */}
       {isEditModalOpen && selectedPatient && (
@@ -943,64 +652,7 @@ const PatientManagementTable = ({ initialPatients = [] }) => {
           getBMIMessage={getBMIMessage}
         />
       )}
-    </div>
-  );
-};
-
-// Reusable statistics card
-const StatCard = ({
-  title,
-  value,
-  icon: Icon,
-  description,
-  iconBg,
-  iconColor,
-}) => (
-  <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-    <div className="flex items-center justify-between">
-      <div>
-        <p className="text-sm font-medium text-gray-500">{title}</p>
-        <p className="mt-2 text-3xl font-extrabold tracking-tight text-gray-900">
-          {value}
-        </p>
-      </div>
-
-      <div
-        className={`flex h-12 w-12 items-center justify-center rounded-xl ${iconBg} ${iconColor}`}
-      >
-        <Icon size={23} />
-      </div>
-    </div>
-
-    <p className="mt-3 text-xs text-gray-400">{description}</p>
-  </div>
-);
-
-// Reusable action button
-const ActionButton = ({
-  children,
-  onClick,
-  title,
-  color,
-  disabled = false,
-}) => {
-  const colors = {
-    emerald: "bg-emerald-50 text-emerald-600 hover:bg-emerald-100",
-    blue: "bg-blue-50 text-blue-600 hover:bg-blue-100",
-    red: "bg-red-50 text-red-600 hover:bg-red-100",
-  };
-
-  return (
-    <button
-      type="button"
-      title={title}
-      aria-label={title}
-      onClick={onClick}
-      disabled={disabled}
-      className={`flex h-9 w-9 items-center justify-center rounded-xl transition disabled:cursor-not-allowed disabled:opacity-50 ${colors[color]}`}
-    >
-      {children}
-    </button>
+    </PageContainer>
   );
 };
 

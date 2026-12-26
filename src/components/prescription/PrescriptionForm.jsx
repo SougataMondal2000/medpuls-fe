@@ -26,6 +26,8 @@ import {
   ClipboardCheck,
   Download,
 } from "lucide-react";
+import PageContainer from "@/components/layout/PageContainer";
+import PageHeader from "@/components/layout/PageHeader";
 import {
   calculateBMI,
   calculateBMIPosition,
@@ -220,38 +222,22 @@ const PrescriptionForm = ({ patients = [], miscData = {} }) => {
     : "";
 
   return (
-    <div className="min-h-screen bg-slate-50/70 px-4 py-6 sm:px-6 lg:px-8">
+    <PageContainer>
       <Toaster position="bottom-right" reverseOrder={false} />
 
-      <div className="mx-auto max-w-7xl space-y-6">
-        {/* Page Header */}
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <div className="mb-2 flex items-center gap-2 text-sm font-medium text-emerald-700">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              MedPuls / Prescriptions
-            </div>
+      <PageHeader
+        breadcrumbs={[
+          { label: "Patients", href: "/all-patients" },
+          { label: "Create Prescription" },
+        ]}
+        icon={ClipboardList}
+        title="Create Prescription"
+        description="Prepare and generate a prescription for your patient."
+        badge="New record"
+        badgeIcon={ClipboardList}
+      />
 
-            <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
-              Create Prescription
-            </h1>
-
-            <p className="mt-1 text-sm text-gray-500">
-              Prepare and generate a prescription for your patient.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3 rounded-2xl border border-emerald-100 bg-white px-4 py-3 shadow-sm">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50">
-              <ClipboardList className="h-5 w-5 text-emerald-600" />
-            </div>
-            <div>
-              <p className="text-xs font-medium text-gray-400">Prescription</p>
-              <p className="text-sm font-semibold text-gray-800">New record</p>
-            </div>
-          </div>
-        </div>
-
+      <div className="space-y-6">
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Patient Selection */}
           <section className="overflow-visible rounded-2xl border border-gray-100 bg-white shadow-sm">
@@ -584,14 +570,16 @@ const PrescriptionForm = ({ patients = [], miscData = {} }) => {
                       </h3>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => removeMedicine(index)}
-                      className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium text-red-500 transition hover:bg-red-50 hover:text-red-600"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                      Remove
-                    </button>
+                    {prescription.medicines.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => removeMedicine(index)}
+                        className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium text-red-500 transition hover:bg-red-50 hover:text-red-600"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                        Remove
+                      </button>
+                    )}
                   </div>
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
@@ -779,7 +767,7 @@ const PrescriptionForm = ({ patients = [], miscData = {} }) => {
           </div>
         </form>
       </div>
-    </div>
+    </PageContainer>
   );
 };
 
