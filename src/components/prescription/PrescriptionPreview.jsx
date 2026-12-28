@@ -14,8 +14,6 @@ import {
   HeartPulse,
   Home,
   FileText,
-  Pill,
-  TestTube,
   Calendar,
   MapPin,
   ClipboardList,
@@ -23,6 +21,7 @@ import {
   Clock,
   Stethoscope,
 } from "lucide-react";
+import PrescriptionHistory from "@/components/prescription/PrescriptionHistory";
 
 const PrescriptionPreview = ({
   selectedPrescription,
@@ -358,141 +357,7 @@ const PrescriptionPreview = ({
             description={`${prescriptions.length} prescription${prescriptions.length === 1 ? "" : "s"} available in this patient record.`}
           >
             {prescriptions.length > 0 ? (
-              <div className="space-y-5">
-                {prescriptions.map((prescription, index) => (
-                  <div
-                    key={prescription._id || index}
-                    className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm"
-                  >
-                    {/* Prescription Header */}
-                    <div className="flex flex-col justify-between gap-3 border-b border-gray-100 bg-gray-50/70 px-5 py-4 sm:flex-row sm:items-center">
-                      <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-                          <FileText size={19} />
-                        </div>
-
-                        <div>
-                          <h4 className="font-bold text-gray-900">
-                            Prescription #{index + 1}
-                          </h4>
-                          <p className="mt-0.5 text-xs text-gray-500">
-                            Prescription record
-                          </p>
-                        </div>
-                      </div>
-
-                      {prescription.date && (
-                        <div className="flex items-center gap-2 text-xs font-medium text-gray-500">
-                          <Calendar size={14} />
-                          {prescription.date}
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="space-y-6 p-5">
-                      {/* Medicines */}
-                      <PrescriptionSection
-                        icon={Pill}
-                        title="Medicines"
-                        count={prescription.medicines?.length || 0}
-                      >
-                        {prescription.medicines?.length > 0 ? (
-                          <div className="space-y-3">
-                            {prescription.medicines.map((medicine, i) => (
-                              <div
-                                key={medicine._id || i}
-                                className="rounded-xl border border-gray-100 bg-gray-50/70 p-4"
-                              >
-                                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                                  <p className="font-bold text-gray-900">
-                                    {formatValue(
-                                      medicine.drug,
-                                      "Unnamed medicine",
-                                    )}
-                                  </p>
-
-                                  <span className="rounded-lg bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
-                                    {formatValue(
-                                      medicine.dose,
-                                      "Dose not specified",
-                                    )}
-                                  </span>
-                                </div>
-
-                                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                                  <MedicineDetail
-                                    label="Frequency"
-                                    value={medicine.frequency}
-                                  />
-
-                                  <MedicineDetail
-                                    label="Duration"
-                                    value={medicine.day}
-                                  />
-
-                                  <div className="sm:col-span-2">
-                                    <MedicineDetail
-                                      label="Remarks"
-                                      value={medicine.remarks}
-                                    />
-                                  </div>
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        ) : (
-                          <EmptyState message="No medicines recorded." />
-                        )}
-                      </PrescriptionSection>
-
-                      {/* Description */}
-                      <PrescriptionSection icon={FileText} title="Description">
-                        {prescription.description?.filter(Boolean).length >
-                        0 ? (
-                          <ul className="space-y-2">
-                            {prescription.description
-                              .filter(Boolean)
-                              .map((desc, i) => (
-                                <li
-                                  key={i}
-                                  className="flex items-start gap-3 rounded-xl bg-gray-50/70 p-3 text-sm text-gray-700"
-                                >
-                                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-500" />
-                                  <span>{desc}</span>
-                                </li>
-                              ))}
-                          </ul>
-                        ) : (
-                          <EmptyState message="No description available." />
-                        )}
-                      </PrescriptionSection>
-
-                      {/* Tests */}
-                      <PrescriptionSection
-                        icon={TestTube}
-                        title="Tests"
-                        count={prescription.tests?.length || 0}
-                      >
-                        {prescription.tests?.length > 0 ? (
-                          <div className="flex flex-wrap gap-2">
-                            {prescription.tests.map((test, i) => (
-                              <span
-                                key={i}
-                                className="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-blue-50 px-3 py-2 text-sm font-medium text-blue-700"
-                              >
-                                <TestTube size={14} />
-                                {test}
-                              </span>
-                            ))}
-                          </div>
-                        ) : (
-                          <EmptyState message="No tests mentioned in this prescription." />
-                        )}
-                      </PrescriptionSection>
-                    </div>
-                  </div>
-                ))}
-              </div>
+              <PrescriptionHistory prescriptions={prescriptions} />
             ) : (
               <EmptyState message="No previous prescriptions available." />
             )}
@@ -568,36 +433,6 @@ const MetricCard = ({ icon: Icon, label, value, unit }) => (
       {unit && (
         <span className="ml-1 text-xs font-semibold text-gray-400">{unit}</span>
       )}
-    </p>
-  </div>
-);
-
-/* Reusable Prescription Section */
-const PrescriptionSection = ({ icon: Icon, title, count, children }) => (
-  <div>
-    <div className="mb-3 flex items-center justify-between">
-      <div className="flex items-center gap-2">
-        <Icon size={17} className="text-emerald-600" />
-        <h5 className="text-sm font-bold text-gray-800">{title}</h5>
-      </div>
-
-      {count !== undefined && (
-        <span className="rounded-lg bg-gray-100 px-2.5 py-1 text-xs font-semibold text-gray-500">
-          {count}
-        </span>
-      )}
-    </div>
-
-    {children}
-  </div>
-);
-
-/* Reusable Medicine Detail */
-const MedicineDetail = ({ label, value }) => (
-  <div>
-    <p className="text-xs font-semibold text-gray-400">{label}</p>
-    <p className="mt-1 break-words text-sm font-medium text-gray-700">
-      {value || "Not specified"}
     </p>
   </div>
 );

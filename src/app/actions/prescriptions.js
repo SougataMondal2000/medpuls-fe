@@ -22,3 +22,11 @@ export async function downloadPrescription(id) {
     serverApi(`/prescriptions/download/${safeId(id)}`, { binary: true }),
   );
 }
+
+export async function summarizePrescription(id) {
+  return attempt(() =>
+    serverApi(`/prescriptions/${safeId(id)}/summarize`, {
+      method: "POST",
+    }),
+  );
+}
