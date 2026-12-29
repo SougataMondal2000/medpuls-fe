@@ -50,7 +50,7 @@ const inputClasses =
 
 const labelClasses = "mb-1.5 block text-xs font-semibold text-gray-600";
 
-const PatientManagementTable = ({ initialPatients = [] }) => {
+const PatientManagementTable = ({ initialPatients = [], doctorId }) => {
   const [patients, setPatients] = useState(initialPatients);
   const [selectedPatient, setSelectedPatient] = useState(null);
 
@@ -343,8 +343,13 @@ const PatientManagementTable = ({ initialPatients = [] }) => {
               </ActionButton>
 
               <ActionButton
-                title="Delete patient"
+                title={
+                  patient.parentId === doctorId
+                    ? "Delete patient"
+                    : "Only the parent doctor can delete this patient"
+                }
                 onClick={() => openDeleteModal(patient)}
+                disabled={patient.parentId !== doctorId}
                 color="red"
               >
                 <Trash2 size={16} />
@@ -415,6 +420,7 @@ const PatientManagementTable = ({ initialPatients = [] }) => {
                         <span className={labelClasses}>{label}</span>
                         {key === "sex" ? (
                           <select
+                            required
                             className={inputClasses}
                             value={selectedPatient[key] ?? ""}
                             onChange={(e) =>
@@ -430,6 +436,7 @@ const PatientManagementTable = ({ initialPatients = [] }) => {
                           <input
                             className={inputClasses}
                             type={type}
+                            required={key !== "guardianName"}
                             min={type === "number" ? "0" : undefined}
                             value={selectedPatient[key] ?? ""}
                             onChange={(e) =>
@@ -459,6 +466,7 @@ const PatientManagementTable = ({ initialPatients = [] }) => {
                         <input
                           className={inputClasses}
                           type={type}
+                          required={key === "phone"}
                           value={selectedPatient[key] ?? ""}
                           onChange={(e) =>
                             updatePatientField(key, e.target.value)

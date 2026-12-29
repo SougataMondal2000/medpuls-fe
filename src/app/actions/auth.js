@@ -61,6 +61,28 @@ export async function loginWithOTP({ email, otp }) {
   });
 }
 
+// GOOGLE LOGIN
+// profile ({ phoneNo, clinicName }) is only needed to create a new account
+export async function googleLogin({ idToken, profile }) {
+  const result = await attempt(async () => {
+    const data = await serverApi("/auth/google", {
+      method: "POST",
+      body: { ...profile, idToken },
+      auth: false,
+    });
+
+    await saveAuthCookies(data);
+
+    return { message: data.message };
+  });
+
+  if (result.details?.requiresProfile) {
+    const { email, doctorName } = result.details;
+    return { needsProfile: { email, doctorName } };
+  }
+  return { data: result.data, error: result.error };
+}
+
 // DOCTOR SIGNUP
 export async function signup(formData) {
   return attempt(async () => {
@@ -79,11 +101,11 @@ export async function signup(formData) {
 }
 
 // VERIFY SIGNUP OTP
-export async function verifySignupOTP({ email, otp }) {
+export async function verifySignupOTP({ email, otp, password }) {
   return attempt(async () => {
     const data = await serverApi("/verify-signup-otp", {
       method: "POST",
-      body: { email, otp },
+      body: { email, otp, password },
       auth: false,
     });
 

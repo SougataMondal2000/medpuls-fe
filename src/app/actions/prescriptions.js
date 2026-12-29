@@ -7,7 +7,7 @@ export async function createPrescription(prescription) {
     const patientId = safeId(prescription.patientDetails);
     const created = await serverApi("/prescriptions", {
       method: "POST",
-      body: { ...prescription, doctorDetails: doctorId },
+      body: prescription, // the backend sets the prescribing doctor
     });
     await serverApi(`/add-prescription/${patientId}/${doctorId}`, {
       method: "PUT",

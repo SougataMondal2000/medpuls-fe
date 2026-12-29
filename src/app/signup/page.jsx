@@ -1,6 +1,7 @@
 "use client";
 
 import Logo from "@/components/ui/Logo";
+import GoogleSignIn from "@/components/auth/GoogleSignIn";
 import React, { useState, useEffect } from "react";
 
 import {
@@ -279,6 +280,7 @@ const SignupPage = () => {
       const { data, error } = await verifySignupOTP({
         email: formData.email.trim().toLowerCase(),
         otp,
+        password: formData.password,
       });
 
       if (error) {
@@ -759,6 +761,8 @@ const SignupPage = () => {
                       </Link>
                     </p>
                   </form>
+
+                  <GoogleSignIn />
                 </>
               ) : (
                 /* OTP VERIFICATION SCREEN */

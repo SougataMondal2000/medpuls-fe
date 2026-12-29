@@ -4,9 +4,10 @@ import { serverApi, attempt, safeId, getDoctorId } from "@/lib/serverApi";
 export async function createPatient(patient) {
   return attempt(async () => {
     const doctorId = await getDoctorId();
+    // The backend makes the signed-in doctor the parent
     const created = await serverApi("/patients", {
       method: "POST",
-      body: { ...patient, parentId: doctorId },
+      body: patient,
     });
     await serverApi(`/add-patient/${doctorId}`, {
       method: "PUT",

@@ -130,13 +130,13 @@ const MiscComponent = ({ miscType, sampleFile, miscName }) => {
 
     const extension = file.name.split(".").pop()?.toLowerCase();
 
-    if (extension === "xlsx" || extension === "xls") {
+    if (extension === "xlsx") {
       setExcelFile(file);
       setMessage(null);
     } else {
       setMessage({
         type: "error",
-        text: "Please upload only Excel files (.xlsx or .xls).",
+        text: "Please upload only .xlsx Excel files.",
       });
     }
   };
@@ -405,7 +405,7 @@ const MiscComponent = ({ miscType, sampleFile, miscName }) => {
                       </p>
 
                       <p className="mt-4 rounded-lg bg-white px-3 py-1.5 text-xs text-gray-500">
-                        Supported formats: .XLSX, .XLS
+                        Supported format: .XLSX
                       </p>
                     </>
                   )}
@@ -414,7 +414,7 @@ const MiscComponent = ({ miscType, sampleFile, miscName }) => {
                     ref={fileInputRef}
                     id="excelFile"
                     type="file"
-                    accept=".xlsx,.xls"
+                    accept=".xlsx"
                     onChange={handleFileSelect}
                     className="hidden"
                   />

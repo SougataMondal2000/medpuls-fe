@@ -6,7 +6,12 @@ import { isExpired } from "@/lib/token";
 const BACKEND_URL = process.env.BACKEND_URL || "http://localhost:5000";
 const LOGIN = "/login?reason=auth";
 
-class ApiError extends Error {}
+class ApiError extends Error {
+  constructor(message, data) {
+    super(message);
+    this.data = data;
+  }
+}
 
 export async function serverApi(
   path,
@@ -41,6 +46,17 @@ export async function serverApi(
   }
 
   const data = await response.json().catch(() => null);
+
+  // 403 also means "not yours to change", so only a rejected token (expired,
+  // or the account was deleted) sends the user back to sign in
+  if (
+    auth &&
+    response.status === 403 &&
+    data?.message === "Invalid or expired token"
+  ) {
+    redirect(LOGIN);
+  }
+
   if (!response.ok) {
     console.error("API REQUEST FAILED:", {
       path,
@@ -51,6 +67,7 @@ export async function serverApi(
 
     throw new ApiError(
       data?.message || "Something went wrong. Please try again.",
+      data,
     );
   }
   return data;
@@ -69,6 +86,7 @@ export async function attempt(work) {
         error instanceof ApiError
           ? error.message
           : "Something went wrong. Please try again.",
+      details: error instanceof ApiError ? error.data : undefined,
     };
   }
 }

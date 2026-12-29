@@ -1,6 +1,7 @@
 "use client";
 
 import Logo from "@/components/ui/Logo";
+import GoogleSignIn from "@/components/auth/GoogleSignIn";
 import React, { Suspense, useState } from "react";
 import {
   Mail,
@@ -76,7 +77,12 @@ const LoginPage = () => {
       });
 
       if (error) {
-        showMessage(error);
+        // Unverified accounts are verified by signing up again
+        showMessage(
+          error === "Please verify your email before logging in"
+            ? `${error}. Sign up again to get a new code.`
+            : error,
+        );
         return;
       }
 
@@ -567,6 +573,8 @@ const LoginPage = () => {
                   )}
                 </form>
               )}
+
+              <GoogleSignIn />
 
               {/* SIGNUP LINK */}
               <div className="mt-9 border-t border-slate-100 pt-7 text-center">
